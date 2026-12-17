@@ -1,0 +1,40 @@
+<view wx:if="{{!issue}}" class="page">暂未建立该项目的示例整改单</view>
+<view wx:else class="page rect-page">
+  <view class="detail-hero">
+    <view class="hero-row">
+      <text class="detail-title">{{issue.issue}}</text>
+      <text class="pill yellow">{{issue.status}}</text>
+    </view>
+    <text class="hero-line">项目：{{issue.projectName}}　节点：{{issue.nodeName}}</text>
+    <text class="hero-line">责任方：{{issue.responsible}}　截止：{{issue.deadline}}</text>
+  </view>
+
+  <view class="card section">
+    <view class="section-head"><text class="section-title">问题描述</text></view>
+    <view class="textarea">{{issue.requirement}}</view>
+  </view>
+
+  <view class="card section">
+    <view class="section-head"><text class="section-title">整改照片</text></view>
+    <view class="photo-grid">
+      <view class="photo-box">✓<text>整改前</text></view>
+      <view class="photo-box">✓<text>整改后</text></view>
+      <view class="photo-box">＋<text>补充</text></view>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="section-head"><text class="section-title">示例流程</text></view>
+    <view class="event"><text class="dot"></text><view><text class="event-title">项目经理创建整改单</text><text class="event-time">04-28 10:30</text></view></view>
+    <view class="event"><text class="dot"></text><view><text class="event-title">施工队提交整改</text><text class="event-time">04-28 16:20</text></view></view>
+    <view class="event"><text class="dot"></text><view><text class="event-title">等待项目经理复验</text><text class="event-time">当前状态</text></view></view>
+  </view>
+
+  <view class="fixed-bottom btn-row" wx:if="{{canReview}}">
+    <button class="ghost">退回重改</button>
+    <button class="primary" bindtap="pass">复验通过</button>
+  </view>
+  <view class="fixed-bottom" wx:elif="{{canSubmit}}">
+    <button class="primary" bindtap="submit">提交整改结果</button>
+  </view>
+</view>

@@ -1,0 +1,37 @@
+<view class="page sales-page">
+  <view wx:if="{{!canView}}" class="card section no-permission">
+    <text class="section-title">暂无销售资料权限</text>
+    <text class="no-permission-text">当前身份：{{roleName}}。销售资料仅管理层、经纪人和项目经理查看。</text>
+  </view>
+
+  <block wx:else>
+  <view class="poster">
+    <text class="poster-title">样板间 A焕新三居</text>
+    <text class="poster-sub">108㎡｜现代轻奢｜拎包入住｜{{roleName}}</text>
+  </view>
+
+  <view class="card section">
+    <view class="section-head">
+      <text class="section-title">装修卖点</text>
+      <text class="link">同步房源系统 ›</text>
+    </view>
+    <view class="sale-point"><text class="point-no">1</text><view><text class="point-title">全屋水电重新改造</text><text class="point-desc">隐蔽工程照片完整留档</text></view></view>
+    <view class="sale-point"><text class="point-no orange">2</text><view><text class="point-title">客餐厅通透采光</text><text class="point-desc">适合三口之家和改善客户</text></view></view>
+    <view class="sale-point"><text class="point-no blue">3</text><view><text class="point-title">材料清单可追溯</text><text class="point-desc">主材、软装、安装明细齐全</text></view></view>
+  </view>
+
+  <view class="card section">
+    <view class="section-head"><text class="section-title">推广工具</text></view>
+    <view class="tool-grid">
+      <view class="tool"><text>图</text>前后对比</view>
+      <view class="tool blue"><text>文</text>朋友圈</view>
+      <view class="tool green"><text>报</text>生成海报</view>
+      <view class="tool purple"><text>话</text>带看话术</view>
+    </view>
+  </view>
+
+  <view class="fixed-bottom" wx:if="{{canEdit}}">
+    <button class="primary" bindtap="share">一键同步并推广</button>
+  </view>
+  </block>
+</view>

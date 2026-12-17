@@ -1,0 +1,119 @@
+<view class="page detail-page">
+  <view wx:if="{{!canView}}" class="section-card empty-card">
+    <text class="section-title">暂无项目详情权限</text>
+    <text>当前身份：{{roleName}}，数据范围：{{scopeText}}</text>
+  </view>
+
+  <block wx:else>
+    <view class="top-nav">
+      <text class="back" bindtap="goBack">‹</text>
+      <view class="mini-logo">
+        <text class="demo-wordmark">筑记</text>
+      </view>
+      <text class="nav-title">项目详情</text>
+      <text class="more">···</text>
+    </view>
+
+    <view class="summary-card">
+      <view class="cover-wrap">
+        <image class="cover" src="{{project.cover}}" mode="aspectFill" />
+        <text class="status">{{project.status}}</text>
+      </view>
+      <view class="summary-info">
+        <view class="summary-head">
+          <text>{{project.title}}</text>
+          <button class="material-btn">项目资料</button>
+        </view>
+        <text>项目编号：{{project.code}}</text>
+        <text>业主：{{project.owner}}</text>
+        <text>负责人：{{project.manager}}（{{roleName}}）</text>
+        <text>设计师：{{project.designer}}</text>
+        <text>施工方：{{project.team}}</text>
+      </view>
+    </view>
+
+    <view class="section-card work-card">
+      <text class="section-title">工作台</text>
+      <view class="tool-grid">
+        <view wx:for="{{projectTools}}" wx:key="name" class="tool-card" data-action="{{item.action}}" bindtap="goTool">
+          <view class="tool-icon {{item.color}}">{{item.icon}}</view>
+          <text class="tool-name">{{item.name}}</text>
+          <text class="tool-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <text class="block-title">进度总览</text>
+    <view class="stage-line">
+      <view wx:for="{{stageCards}}" wx:key="name" class="stage {{item.done ? 'done' : ''}} {{item.current ? 'current' : ''}}">
+        <view class="dot">{{item.done ? '✓' : item.current ? index + 1 : ''}}</view>
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+
+    <view class="section-card overview-card">
+      <view class="section-head">
+        <text class="section-title">项目概览</text>
+        <text class="link">›</text>
+      </view>
+      <view class="overview-row {{permissions.viewCost ? '' : 'no-cost'}}">
+        <view>
+          <text>计划交付</text>
+          <text>{{project.payDate}}</text>
+        </view>
+        <view wx:if="{{permissions.viewCost}}">
+          <text>合同金额(元)</text>
+          <text>{{project.contractAmount}}</text>
+        </view>
+        <view wx:if="{{permissions.viewCost}}">
+          <text>已发生(元)</text>
+          <text>{{project.usedAmount}}</text>
+        </view>
+        <view>
+          <text>当前节点</text>
+          <text>{{project.node}}</text>
+        </view>
+        <view>
+          <text>{{permissions.viewCost ? '预算执行' : '项目进度'}}</text>
+          <text>{{project.progress}}%</text>
+        </view>
+      </view>
+      <view class="overview-bottom">
+        <view class="progress-line"><view style="width:{{project.progress}}%;"></view></view>
+        <view class="ring"><text>{{project.progress}}%</text></view>
+      </view>
+    </view>
+
+    <view wx:if="{{permissions.viewConstructionLog || permissions.viewOwnerProgress}}" class="section-card log-card">
+      <view class="section-head">
+        <text class="section-title">装修过程日志</text>
+        <text class="link">查看更多 ›</text>
+      </view>
+      <view wx:for="{{processLogs}}" wx:key="time" class="process-log">
+        <view class="date-box">
+          <text>{{item.time.split(' ')[0]}}</text>
+          <text>{{item.time.split(' ')[1] || ''}}</text>
+        </view>
+        <view class="log-body">
+          <view class="log-top">
+            <text class="log-title">{{item.title}}</text>
+            <text class="log-status">{{item.status}}</text>
+          </view>
+          <text class="log-meta">{{item.node}}</text>
+          <text class="log-desc">{{item.desc}}</text>
+          <view class="log-photos">
+            <image wx:for="{{item.photos}}" wx:for-item="photo" wx:key="*this" src="{{photo}}" mode="aspectFill"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-actions">
+      <view class="bottom-status">
+        <text>状态：{{project.status}}</text>
+        <text wx:if="{{permissions.syncShowcase || permissions.viewSalesMaterial}}">{{project.publicSync}}</text>
+      </view>
+      <button wx:if="{{permissions.syncShowcase}}" bindtap="goSync">同步进度</button>
+    </view>
+  </block>
+</view>

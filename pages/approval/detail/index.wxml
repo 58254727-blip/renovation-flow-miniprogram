@@ -1,0 +1,42 @@
+<view wx:if="{{!canView || !approval}}" class="page">当前演示身份没有相应的项目接收记录</view>
+<view wx:else class="page approval-detail">
+  <view class="detail-hero">
+    <text class="role-pill">{{roleName}}</text>
+    <text class="hero-title">{{approval.houseName}}</text>
+    <text class="hero-sub">外部单号 {{approval.externalNo}} · {{approval.store}}</text>
+  </view>
+
+  <view class="card section">
+    <view class="section-head">
+      <text class="section-title">审批信息</text>
+      <text class="pill orange">{{approval.status}}</text>
+    </view>
+    <view class="info-grid">
+      <view><text>合作模式</text><text>{{approval.mode}}</text></view>
+      <view><text>装修预算</text><text>{{canViewCost ? approval.amount : '外部系统已校验'}}</text></view>
+      <view><text>业主</text><text>{{approval.owner}}</text></view>
+      <view><text>下一节点</text><text>{{approval.next}}</text></view>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="section-head"><text class="section-title">审批流</text></view>
+    <view wx:for="{{flow}}" wx:key="*this" class="flow-row {{index < current ? 'done' : index === current ? 'current' : ''}}">
+      <text>{{index < current ? '✓' : index + 1}}</text>
+      <view><text>{{item}}</text><text>{{index < current ? '已完成' : index === current ? '当前处理' : '待处理'}}</text></view>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="section-head"><text class="section-title">示例审批意见</text></view>
+    <view wx:for="{{comments}}" wx:key="role" class="comment-row">
+      <text>{{item.role}}</text>
+      <view><text>{{item.content}}</text><text>{{item.time}}</text></view>
+    </view>
+  </view>
+
+  <view class="fixed-bottom" wx:if="{{canHandle}}">
+    <button class="ghost" bindtap="reject">驳回</button>
+    <button class="primary" bindtap="approve">审批通过</button>
+  </view>
+</view>

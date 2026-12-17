@@ -1,0 +1,18 @@
+<view class="page team-score">
+  <view class="score-hero">
+    <text class="hero-title">施工队评分</text>
+    <text class="hero-sub">按质量、时效、整改率和项目反馈评估施工队表现。</text>
+  </view>
+
+  <view wx:for="{{teams}}" wx:key="name" class="card section team-card">
+    <view class="team-head">
+      <view><text class="team-name">{{item.name}}</text><text class="team-meta">在施 {{item.projects}} 个项目</text></view>
+      <text class="score">{{item.score}}</text>
+    </view>
+    <view class="metric-grid">
+      <view class="metric">整改率<text class="metric-value">{{item.rectification}}</text></view>
+      <view class="metric">超期数<text class="metric-value">{{item.timeout}}</text></view>
+    </view>
+    <view class="tag-row"><text wx:for="{{item.tags}}" wx:key="*this">{{item}}</text></view>
+  </view>
+</view>

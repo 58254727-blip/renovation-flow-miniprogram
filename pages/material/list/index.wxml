@@ -1,0 +1,48 @@
+<view class="page material-page">
+  <view wx:if="{{!canView}}" class="card section no-permission">
+    <text class="section-title">暂无材料清单权限</text>
+    <text class="no-permission-text">当前身份：{{roleName}}。材料清单仅总部、项目经理、施工监理和施工队查看。</text>
+  </view>
+
+  <block wx:else>
+  <view class="material-hero">
+    <text class="role-pill">{{roleName}}</text>
+    <text class="hero-title">{{project.title}} 材料清单</text>
+    <text class="hero-sub">主材、辅材、品牌、规格和确认状态，交付同步前必须确认。</text>
+  </view>
+
+  <view class="card section">
+    <view class="stat-grid">
+      <view><text>{{stats.total}}</text><text>材料项</text></view>
+      <view><text>{{stats.confirmed}}</text><text>已确认</text></view>
+      <view><text>{{stats.pending}}</text><text>待处理</text></view>
+      <view wx:if="{{canViewCost}}"><text>{{stats.amount}}</text><text>合计</text></view>
+      <view wx:else><text>已隐藏</text><text>金额</text></view>
+    </view>
+  </view>
+
+  <scroll-view class="tab-scroll" scroll-x>
+    <view class="tab-row">
+      <text wx:for="{{tabs}}" wx:key="*this" class="tab {{active === item ? 'active' : ''}}" data-tab="{{item}}" bindtap="changeTab">{{item}}</text>
+    </view>
+  </scroll-view>
+
+  <view class="card section">
+    <view wx:for="{{shownMaterials}}" wx:key="id" class="material-row">
+      <view>
+        <text class="material-name">{{item.name}}</text>
+        <text class="material-desc">{{item.category}} · {{item.brand}} · {{item.spec}} · {{item.qty}}</text>
+        <text wx:if="{{canViewCost}}" class="material-amount">{{item.amount}}</text>
+      </view>
+      <view class="material-side">
+        <text class="pill {{item.status === '已确认' ? 'green' : item.status === '待补图' ? 'orange' : 'gray'}}">{{item.status}}</text>
+        <button wx:if="{{canConfirm && item.status !== '已确认'}}" data-id="{{item.id}}" bindtap="confirmItem">确认</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="fixed-bottom">
+    <button class="primary" bindtap="goDelivery">进入交付确认</button>
+  </view>
+  </block>
+</view>

@@ -1,0 +1,48 @@
+<view class="page log-page">
+  <view wx:if="{{!canView}}" class="card section no-permission">
+    <text class="section-title">暂无施工日志权限</text>
+    <text class="no-permission-text">当前身份：{{roleName}}。施工日志仅项目相关管理、施工和销售协同角色查看。</text>
+  </view>
+
+  <block wx:else>
+  <view class="log-hero">
+    <view>
+      <text class="role-pill">{{roleName}}</text>
+      <text class="hero-title">{{project.title}} 施工日志</text>
+      <text class="hero-sub">记录每日施工内容、到场人员、现场问题和照片数量。</text>
+    </view>
+    <button wx:if="{{canEdit}}" class="hero-btn" bindtap="addLog">新增</button>
+  </view>
+
+  <view class="card section">
+    <view class="stat-grid">
+      <view><text>{{stats.days}}</text><text>施工天数</text></view>
+      <view><text>{{stats.photos}}</text><text>日志照片</text></view>
+      <view><text>{{stats.issues}}</text><text>现场问题</text></view>
+    </view>
+  </view>
+
+  <view class="timeline-list">
+    <view wx:for="{{logs}}" wx:key="id" class="log-card">
+      <view class="log-date"><text>{{item.date}}</text><text>{{item.weather}}</text></view>
+      <view class="log-body">
+        <view class="section-head">
+          <text class="section-title">{{item.node}}</text>
+          <text class="pill {{item.issue === '无' ? 'green' : 'orange'}}">{{item.issue === '无' ? '正常' : '有问题'}}</text>
+        </view>
+        <text class="log-content">{{item.content}}</text>
+        <view class="log-meta">
+          <text>人员：{{item.workers}}</text>
+          <text>照片：{{item.photos}}张</text>
+          <text>记录：{{item.author}}</text>
+        </view>
+        <text class="log-issue">问题：{{item.issue}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="fixed-bottom" wx:if="{{canViewPhoto}}">
+    <button class="primary" bindtap="goPhoto">查看照片归档</button>
+  </view>
+  </block>
+</view>

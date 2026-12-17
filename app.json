@@ -1,0 +1,71 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/home/index",
+    "pages/project/list",
+    "pages/project/detail",
+    "pages/message/index",
+    "pages/profile/index",
+    "pages/construction/process/index",
+    "pages/node/list",
+    "pages/node/detail",
+    "pages/acceptance/index",
+    "pages/rectification/list",
+    "pages/rectification/detail",
+    "pages/cost/index",
+    "pages/material/list/index",
+    "pages/log/construction/index",
+    "pages/delivery/index",
+    "pages/sync/confirm/index",
+    "pages/sync/result/index",
+    "pages/photo/archive/index",
+    "pages/asset/detail/index",
+    "pages/photo/review/index",
+    "pages/sales/material",
+    "pages/owner/home",
+    "pages/approval/list",
+    "pages/approval/detail/index",
+    "pages/dashboard/index",
+    "pages/cost/detail/index",
+    "pages/team/score/index",
+    "pages/help/center/index",
+    "pages/crew/manage",
+    "pages/inspection/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "筑记",
+    "backgroundColor": "#f6f8f7"
+  },
+  "tabBar": {
+    "color": "#3e4248",
+    "selectedColor": "#c47a35",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/project/list",
+        "text": "项目"
+      },
+      {
+        "pagePath": "pages/approval/list",
+        "text": "接收项目"
+      },
+      {
+        "pagePath": "pages/message/index",
+        "text": "消息"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

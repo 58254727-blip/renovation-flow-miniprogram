@@ -1,0 +1,26 @@
+<view class="login-page">
+  <view class="login-hero">
+    <text class="brand">筑记</text>
+    <text class="title">装修项目管理</text>
+    <text class="sub-title">立项派工 · 施工跟踪 · 验收交付</text>
+  </view>
+
+  <view class="card section role-card">
+    <view class="section-head">
+      <text class="section-title">选择试用身份</text>
+      <text class="muted">虚构数据演示</text>
+    </view>
+    <view wx:for="{{roles}}" wx:key="key" class="role-item {{current === item.key ? 'active' : ''}}" data-role="{{item.key}}" bindtap="selectRole">
+      <view class="role-main">
+        <text class="role-name">{{item.name}}</text>
+        <text class="role-desc">{{item.desc}}</text>
+        <text class="role-scope">数据范围：{{item.scope}}</text>
+      </view>
+      <text class="role-check">{{current === item.key ? '✓' : ''}}</text>
+    </view>
+  </view>
+
+  <view class="fixed-bottom">
+    <button class="primary" bindtap="enter">进入小程序</button>
+  </view>
+</view>

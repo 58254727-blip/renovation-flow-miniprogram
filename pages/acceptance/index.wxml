@@ -1,0 +1,48 @@
+<view class="page acceptance-page">
+  <view class="card section">
+    <view class="section-head">
+      <text class="section-title">{{node.name}}验收</text>
+      <text class="muted">{{node.type}}</text>
+    </view>
+    <text class="risk-tip">验收以现场照片和施工视频为主要依据，先判断关键部位是否拍清楚、问题是否能定位。</text>
+    <view wx:for="{{checks}}" wx:key="*this" class="check-item">
+      <text class="check-icon">✓</text>
+      <text>{{item}}</text>
+      <text class="link">看照片/视频 ›</text>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="section-head">
+      <text class="section-title">现场照片/视频</text>
+      <text class="muted">验收主证据</text>
+    </view>
+    <view class="photo-grid">
+      <view class="photo-box">▧<text>施工前</text></view>
+      <view class="photo-box">▧<text>施工中</text></view>
+      <view class="photo-box">▧<text>完工</text></view>
+      <view class="photo-box">▧<text>视频</text></view>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="section-head"><text class="section-title">验收结果</text></view>
+    <text wx:if="{{!canReview}}" class="permission-tip">当前身份可提交节点资料，最终验收由施工监理或项目经理完成。</text>
+    <view class="result-row">
+      <view class="result {{result === 'pass' ? 'active' : ''}}" data-result="pass" bindtap="setResult">通过 ✓</view>
+      <view class="result {{result === 'fix' ? 'active' : ''}}" data-result="fix" bindtap="setResult">需整改</view>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="section-head">
+      <text class="section-title">整改要求</text>
+      <text class="muted">如需整改请填写</text>
+    </view>
+    <view class="textarea">整改要求：厨房水管固定间距需调整</view>
+  </view>
+
+  <view class="fixed-bottom">
+    <button class="primary" bindtap="confirm">确认验收</button>
+  </view>
+</view>

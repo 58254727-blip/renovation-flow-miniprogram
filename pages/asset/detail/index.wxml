@@ -1,0 +1,59 @@
+<view class="page asset-detail">
+  <view wx:if="{{!canView}}" class="empty-card">
+    <text>暂无素材查看权限</text>
+    <text>当前身份：{{roleName}}</text>
+  </view>
+
+  <block wx:else>
+    <view class="preview-card {{asset.type}}">
+      <image wx:if="{{asset.type === 'image'}}" src="{{asset.src}}" mode="aspectFill" />
+      <view wx:elif="{{asset.type === 'video'}}" class="media-symbol"><text>▶</text><text>视频素材</text></view>
+      <view wx:elif="{{asset.type === 'panorama'}}" class="media-symbol panorama"><text>720</text><text>全景 URL</text></view>
+      <view wx:else class="media-symbol material"><text>{{asset.typeName}}</text><text>主材/家具记录</text></view>
+    </view>
+
+    <view class="title-card">
+      <text class="node-chip">{{asset.nodeName}}</text>
+      <text class="asset-title">{{asset.title}}</text>
+      <view class="status-line">
+        <text>{{asset.typeName}}</text>
+        <text>{{asset.status}}</text>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <text class="section-title">基础信息</text>
+      <view wx:for="{{infoRows}}" wx:key="label" class="info-row">
+        <text>{{item.label}}</text>
+        <text>{{item.value}}</text>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <text class="section-title">公开与同步</text>
+      <view wx:for="{{statusRows}}" wx:key="label" class="info-row">
+        <text>{{item.label}}</text>
+        <text>{{item.value}}</text>
+      </view>
+      <view class="switch-row">
+        <button class="{{asset.publicVisible ? 'active' : ''}}" bindtap="togglePublic">{{asset.publicVisible ? '隐藏公开' : '恢复公开'}}</button>
+        <button class="{{asset.selectedSync ? 'active' : ''}}" bindtap="toggleSync">{{asset.selectedSync ? '不参与同步' : '参与同步'}}</button>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <text class="section-title">说明</text>
+      <text class="remark">{{asset.remark}}</text>
+    </view>
+
+    <view class="section-card">
+      <text class="section-title">确认意见</text>
+      <text class="remark">施工监理/项目经理确认后，该素材可用于展示端展示装修品质和过程透明度。</text>
+    </view>
+
+    <view class="bottom-actions">
+      <button wx:if="{{canRectify}}" class="ghost" bindtap="createRectification">发起整改</button>
+      <button wx:if="{{canEditPublic}}" class="primary" bindtap="confirmSyncable">确认可同步</button>
+    </view>
+  </block>
+</view>

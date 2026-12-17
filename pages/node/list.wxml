@@ -1,0 +1,147 @@
+<view class="page acceptance-page">
+  <view wx:if="{{!canView}}" class="empty-card">
+    <text>暂无施工节点权限</text>
+    <text>当前身份：{{roleName}}</text>
+  </view>
+
+  <block wx:else>
+    <view class="top-nav">
+      <text class="back">‹</text>
+      <text class="title">{{canUpload ? '上传施工资料' : canReview ? '施工节点 / 验收' : '施工节点查看'}}</text>
+      <text class="more">···</text>
+    </view>
+
+    <view class="node-hero">
+      <view>
+        <text class="hero-kicker">第 {{nodeInfo.index}} 节点</text>
+        <text class="hero-title">{{nodeInfo.name}}</text>
+        <text class="hero-sub">负责人：{{nodeInfo.owner}} · 截止：{{nodeInfo.deadline}}</text>
+      </view>
+      <text class="hero-status">{{nodeInfo.status}}</text>
+    </view>
+
+    <view class="section-card task-card">
+      <view class="section-head">
+        <text class="section-title">今日任务</text>
+        <text class="tip">进度 {{nodeInfo.progress}}%</text>
+      </view>
+      <view class="progress-track"><view style="width: {{nodeInfo.progress}}%;"></view></view>
+      <view wx:for="{{todayTasks}}" wx:key="name" class="task-row">
+        <text>{{item.name}}</text>
+        <text>{{item.status}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{canUpload}}" class="section-card upload-workbench">
+      <view class="section-head">
+        <view>
+          <text class="section-title">现场资料上传</text>
+          <text class="media-subtitle">验收主要看照片和视频，先把关键部位拍清楚、拍完整。</text>
+        </view>
+      </view>
+
+      <view class="quick-grid">
+        <view bindtap="uploadPhoto"><text>照</text><text>上传照片</text></view>
+        <view bindtap="uploadVideo"><text>视</text><text>上传视频</text></view>
+        <view bindtap="editLog"><text>志</text><text>施工日志</text></view>
+        <view bindtap="editPanorama"><text>全</text><text>全景补充</text></view>
+        <view bindtap="addMaterial"><text>材</text><text>主材记录</text></view>
+        <view bindtap="addFurniture"><text>家</text><text>家具软装</text></view>
+      </view>
+
+      <view class="status-row">
+        <text wx:for="{{uploadStatuses}}" wx:key="key">{{item.name}}</text>
+      </view>
+    </view>
+
+    <view class="section-card media-card">
+      <view class="section-head">
+        <text class="section-title">照片记录</text>
+        <text class="tip">{{photos.length}} 张</text>
+      </view>
+      <view class="photo-grid">
+        <view wx:for="{{photos}}" wx:key="id" class="site-photo" data-asset="{{item.id}}" bindtap="goAssetDetail">
+          <image src="{{item.src}}" mode="aspectFill" />
+          <text class="photo-label">{{item.title}}</text>
+          <text class="photo-status">{{item.status}}</text>
+        </view>
+        <view wx:if="{{canUpload}}" class="upload-box" bindtap="uploadPhoto">
+          <text class="camera">＋</text>
+          <text>继续上传</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-card media-card">
+      <view class="section-head">
+        <text class="section-title">视频记录</text>
+        <text class="tip">验收重点</text>
+      </view>
+      <view class="video-list">
+        <view wx:for="{{videos}}" wx:key="id" class="video-row" data-asset="{{item.id}}" bindtap="goAssetDetail">
+          <text class="video-icon">视</text>
+          <view>
+            <text class="video-title">{{item.title}}</text>
+            <text class="video-meta">{{item.meta}} · {{item.status}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-card media-card">
+      <view class="section-head">
+        <text class="section-title">补充资料</text>
+        <text class="tip">非验收重点</text>
+      </view>
+      <view class="video-list">
+        <view wx:for="{{panoramas}}" wx:key="id" class="panorama-card" data-asset="{{item.id}}" bindtap="goAssetDetail">
+          <text class="panorama-icon">720</text>
+          <view>
+            <text class="video-title">{{item.title}}</text>
+            <text class="url-line">{{item.url}}</text>
+          </view>
+        </view>
+        <view wx:for="{{materialRecords}}" wx:key="id" class="video-row" data-asset="{{item.id}}" bindtap="goAssetDetail">
+          <text class="video-icon material">{{item.typeName === '家具' ? '家' : '材'}}</text>
+          <view>
+            <text class="video-title">{{item.title}}</text>
+            <text class="video-meta">{{item.typeName}} · {{item.status}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-card log-card">
+      <view class="section-head">
+        <text class="section-title">施工日志</text>
+        <text class="link" bindtap="editLog">补充</text>
+      </view>
+      <text class="log-text">{{constructionLog}}</text>
+    </view>
+
+    <view wx:if="{{!isWorkerMode}}" class="section-card check-card">
+      <text class="section-title">验收检查项</text>
+      <view wx:for="{{checks}}" wx:key="*this" class="check-row">
+        <text class="check-icon">✓</text>
+        <text>{{item}}</text>
+        <text class="sample">查看</text>
+      </view>
+    </view>
+
+    <view wx:if="{{canReview}}" class="section-card result-card">
+      <text class="section-title">验收结果</text>
+      <view class="result-row">
+        <view class="result-btn {{result === 'pass' ? 'active' : ''}}" data-result="pass" bindtap="selectResult">
+          <text>通过验收</text>
+          <text>✓</text>
+        </view>
+        <view class="result-btn warn {{result === 'rectify' ? 'active-warn' : ''}}" data-result="rectify" bindtap="selectResult">
+          <text>需要整改</text>
+        </view>
+      </view>
+    </view>
+
+    <button wx:if="{{canUpload}}" class="primary fixed-submit" bindtap="submitProgress">提交节点进度</button>
+    <button wx:elif="{{canReview}}" class="primary fixed-submit" bindtap="submitAcceptance">提交验收结果</button>
+  </block>
+</view>

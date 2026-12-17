@@ -1,0 +1,46 @@
+<view class="page inspection-page">
+  <view class="card section hero-card">
+    <view class="section-head">
+      <text class="section-title">{{project.fullTitle}}</text>
+      <text class="pill green">{{roleName}}</text>
+    </view>
+    <text class="desc">施工监理负责巡检各装修工地，检查现场安全、材料、工艺和照片留档，并对节点进行验收或发起整改。</text>
+  </view>
+
+  <view class="card section">
+    <view class="section-head">
+      <text class="section-title">本次巡检</text>
+      <text class="muted">{{project.node}}</text>
+    </view>
+    <view class="check-list">
+      <view wx:for="{{checks}}" wx:key="name" class="check-row">
+        <text class="check-icon {{item.ok ? 'ok' : 'bad'}}">{{item.ok ? '✓' : '!'}}</text>
+        <text>{{item.name}}</text>
+        <text class="check-state">{{item.ok ? '正常' : '需关注'}}</text>
+      </view>
+    </view>
+    <view class="result-row">
+      <view class="result {{result === 'normal' ? 'active' : ''}}" data-result="normal" bindtap="setResult">正常</view>
+      <view class="result {{result === 'issue' ? 'active' : ''}}" data-result="issue" bindtap="setResult">发现问题</view>
+    </view>
+    <view class="btn-row submit-row">
+      <button class="ghost" bindtap="createRectification">发起整改</button>
+      <button class="primary" bindtap="submit">提交巡检</button>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="section-head">
+      <text class="section-title">巡检记录</text>
+      <text class="muted">{{records.length}} 条</text>
+    </view>
+    <view wx:for="{{records}}" wx:key="id" class="record">
+      <view class="record-head">
+        <text class="record-title">{{item.node}}</text>
+        <text class="pill {{item.result === '正常' ? 'green' : 'orange'}}">{{item.result}}</text>
+      </view>
+      <text class="record-desc">{{item.desc}}</text>
+      <text class="record-time">{{item.inspector}} · {{item.time}}</text>
+    </view>
+  </view>
+</view>

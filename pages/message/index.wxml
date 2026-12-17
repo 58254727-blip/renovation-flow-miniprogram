@@ -1,0 +1,46 @@
+<view class="page message-page">
+  <view class="msg-hero">
+    <view>
+      <text class="role-pill">{{roleName}}</text>
+      <text class="hero-title">消息待办</text>
+      <text class="hero-sub">审批、验收、整改、照片、费用和交付同步任务统一提醒</text>
+    </view>
+    <button class="read-btn" bindtap="clearRead">已读</button>
+  </view>
+
+  <view class="card section">
+    <view class="todo-stats">
+      <view><text>{{stats.todo}}</text><text>待办任务</text></view>
+      <view><text>{{stats.urgent}}</text><text>紧急预警</text></view>
+      <view><text>{{stats.today}}</text><text>今日新增</text></view>
+    </view>
+  </view>
+
+  <scroll-view class="tab-scroll" scroll-x>
+    <view class="tab-row">
+      <text wx:for="{{tabs}}" wx:key="*this" class="tab {{active === item ? 'active' : ''}}" data-tab="{{item}}" bindtap="changeTab">{{item}}</text>
+    </view>
+  </scroll-view>
+
+  <view class="card section">
+    <view class="section-head">
+      <text class="section-title">{{active}}待办</text>
+      <text class="muted">{{shownTasks.length}} 条</text>
+    </view>
+    <view wx:for="{{shownTasks}}" wx:key="id" class="msg {{item.level === 'urgent' ? 'urgent' : ''}}" data-id="{{item.id}}" bindtap="goTask">
+      <text class="msg-icon {{item.color}}">{{item.icon}}</text>
+      <view class="msg-main">
+        <view class="msg-title-row">
+          <text class="msg-title">{{item.title}}</text>
+          <text wx:if="{{item.level === 'urgent'}}" class="urgent-pill">紧急</text>
+        </view>
+        <text class="msg-desc">{{item.desc}}</text>
+        <text class="msg-tag">{{item.type}}</text>
+      </view>
+      <view class="msg-side">
+        <text class="msg-time">{{item.time}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+</view>

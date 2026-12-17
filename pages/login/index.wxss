@@ -1,0 +1,101 @@
+.login-page {
+  min-height: 100vh;
+  background: #fcfbf8;
+  padding: 0 28rpx 150rpx;
+}
+
+.login-hero {
+  min-height: 470rpx;
+  margin: 0 -28rpx 28rpx;
+  padding: 112rpx 48rpx 104rpx;
+  color: #fff;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.06) 1rpx, transparent 1rpx) 0 0 / 50rpx 50rpx,
+    radial-gradient(circle at 80% 18%, rgba(255,180,0,.28), transparent 24%),
+    linear-gradient(135deg, #c47a35 0%, #d89a53 58%, #fff7ed 100%);
+}
+
+.brand,
+.title,
+.sub-title {
+  display: block;
+}
+
+.brand {
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.title {
+  margin-top: 86rpx;
+  font-size: 76rpx;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.sub-title {
+  margin-top: 20rpx;
+  font-size: 31rpx;
+  font-weight: 800;
+}
+
+.role-card {
+  margin-top: -82rpx;
+}
+
+.role-item {
+  display: grid;
+  grid-template-columns: 1fr 48rpx;
+  gap: 18rpx;
+  align-items: center;
+  padding: 26rpx 0;
+  border-top: 1rpx solid #eee8df;
+}
+
+.role-item:first-of-type {
+  border-top: 0;
+}
+
+.role-main {
+  min-width: 0;
+}
+
+.role-item.active .role-name,
+.role-item.active .role-check {
+  color: #c47a35;
+}
+
+.role-name,
+.role-desc,
+.role-scope {
+  display: block;
+}
+
+.role-name {
+  font-size: 31rpx;
+  font-weight: 900;
+}
+
+.role-desc {
+  margin-top: 8rpx;
+  color: #7a8088;
+  font-size: 24rpx;
+  line-height: 1.42;
+}
+
+.role-scope {
+  margin-top: 6rpx;
+  color: #c47a35;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.role-check {
+  width: 46rpx;
+  height: 46rpx;
+  border-radius: 50%;
+  background: #fff7ed;
+  text-align: center;
+  line-height: 46rpx;
+  font-weight: 900;
+}

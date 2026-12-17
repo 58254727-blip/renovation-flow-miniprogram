@@ -1,0 +1,66 @@
+<view class="page node-page">
+  <view class="card section">
+    <view class="section-head">
+      <text class="section-title">{{node.name}}</text>
+      <text class="pill orange">{{nodeStatus}}</text>
+    </view>
+    <text class="node-tip">{{roleName}} · 施工队/工长负责上传施工照片和节点进度，施工监理/项目经理负责巡检验收。</text>
+    <view class="metric-grid">
+      <view class="metric">计划完成<text class="metric-value">{{node.planDate}}</text></view>
+      <view class="metric">照片<text class="metric-value">{{node.photos}}张</text></view>
+      <view class="metric">问题<text class="metric-value">{{node.issues}}项</text></view>
+    </view>
+  </view>
+
+  <view class="card section progress-card">
+    <view class="section-head">
+      <text class="section-title">节点进度</text>
+      <text class="muted">{{node.type}}</text>
+    </view>
+    <view class="node-flow">
+      <view class="node-step {{nodeStatus === '施工中' || nodeStatus === '已完工' || nodeStatus === '待验收' ? 'done' : ''}}">开始施工</view>
+      <view class="node-step {{nodeStatus === '已完工' || nodeStatus === '待验收' ? 'done' : nodeStatus === '施工中' ? 'current' : ''}}">施工中</view>
+      <view class="node-step {{nodeStatus === '待验收' ? 'done' : nodeStatus === '已完工' ? 'current' : ''}}">完工</view>
+      <view class="node-step {{nodeStatus === '待验收' ? 'current' : ''}}">待验收</view>
+    </view>
+    <view class="btn-row progress-actions" wx:if="{{permissions.updateNodeProgress}}">
+      <button class="ghost" bindtap="startWork">更新施工中</button>
+      <button class="primary" bindtap="finishWork">更新完工</button>
+    </view>
+    <button wx:if="{{permissions.submitNodeForAcceptance}}" class="primary submit-progress" bindtap="submitProgress">提交节点进度</button>
+  </view>
+
+  <view class="card section standard-card">
+    <view class="section-head">
+      <text class="section-title">验收标准</text>
+      <text class="muted">必查项</text>
+    </view>
+    <view wx:for="{{standard.checks}}" wx:key="*this" class="standard-row">
+      <text class="standard-icon">✓</text>
+      <text>{{item}}</text>
+    </view>
+    <view class="risk-tip">{{standard.risk}}</view>
+  </view>
+
+  <view class="card section">
+    <view class="section-head">
+      <text class="section-title">必传照片</text>
+      <text class="muted">按节点要求留档</text>
+    </view>
+    <view class="slot-grid">
+      <view wx:for="{{standard.photoSlots}}" wx:key="*this" class="slot" data-index="{{index}}" bindtap="upload">
+        <text class="slot-count">{{photoCounts[index] || 0}}张</text>
+        <text class="slot-name">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="upload-grid">
+    <view wx:for="{{standard.photoSlots}}" wx:key="*this" class="upload-card photo-placeholder" data-index="{{index}}" bindtap="upload"><text>{{item}}</text></view>
+    <view class="upload-card add" data-index="0" bindtap="upload">＋<text>继续上传</text></view>
+  </view>
+
+  <view class="fixed-bottom" wx:if="{{permissions.reviewAcceptance}}">
+    <button class="primary" bindtap="submit">进入巡检验收</button>
+  </view>
+</view>

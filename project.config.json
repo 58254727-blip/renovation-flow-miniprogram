@@ -1,0 +1,28 @@
+{
+  "description": "Local renovation workflow demo",
+  "projectname": "renovation-flow-miniprogram",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": true
+  },
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "scripts"
+      },
+      {
+        "type": "folder",
+        "value": "tests"
+      },
+      {
+        "type": "folder",
+        "value": ".github"
+      }
+    ]
+  }
+}

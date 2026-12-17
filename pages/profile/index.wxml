@@ -1,0 +1,40 @@
+<view class="profile">
+  <view class="profile-head">
+    <view>
+      <text class="phone">{{user.phone}}</text>
+      <view class="profile-tags">
+        <text>{{roleName}}</text>
+        <text>{{scopeText}}</text>
+      </view>
+    </view>
+    <view class="avatar">人</view>
+  </view>
+
+  <view class="page">
+    <view class="card section org-card">
+      <view class="section-head">
+        <text class="section-title">组织与权限</text>
+        <text class="muted">试用身份</text>
+      </view>
+      <view class="org-row"><text>所属组织</text><text>{{org}}</text></view>
+      <view class="org-row"><text>当前角色</text><text>{{roleName}}</text></view>
+      <view class="org-row"><text>数据范围</text><text>{{scopeText}}</text></view>
+      <view class="permission-tags">
+        <text wx:for="{{permissions}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="card section">
+      <view class="metric-grid">
+        <view wx:for="{{stats}}" wx:key="name" class="metric">{{item.name}}<text class="metric-value">{{item.value}}</text></view>
+      </view>
+    </view>
+
+    <view class="card section menu-card">
+      <view class="menu-row" bindtap="goOwner"><text>业主端预览</text><text>›</text></view>
+      <view class="menu-row" bindtap="goMessage"><text>消息待办</text><text>›</text></view>
+      <view class="menu-row" bindtap="goHelp"><text>帮助中心</text><text>›</text></view>
+      <view class="menu-row" bindtap="goLogin"><text>切换试用身份</text><text>›</text></view>
+    </view>
+  </view>
+</view>

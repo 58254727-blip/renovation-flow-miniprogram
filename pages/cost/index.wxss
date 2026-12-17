@@ -1,0 +1,52 @@
+.cost-page {
+  padding-bottom: 150rpx;
+}
+
+.cost-progress {
+  margin-top: 24rpx;
+}
+
+.cost-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20rpx;
+  padding: 24rpx 0;
+  border-top: 1rpx solid #eee8df;
+}
+
+.cost-item:first-of-type {
+  border-top: 0;
+}
+
+.cost-name,
+.cost-desc {
+  display: block;
+}
+
+.cost-name {
+  font-size: 29rpx;
+  font-weight: 900;
+}
+
+.cost-desc {
+  margin-top: 8rpx;
+  color: #7a8088;
+  font-size: 24rpx;
+}
+
+.money {
+  color: #ff7a18;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.no-permission {
+  display: grid;
+  gap: 16rpx;
+}
+
+.no-permission-text {
+  color: #7a8088;
+  font-size: 26rpx;
+  line-height: 1.55;
+}

@@ -1,0 +1,26 @@
+<view class="page photo-review">
+  <view class="photo-preview">
+    <text>{{current.name}}</text>
+    <text>{{current.slot}}</text>
+  </view>
+
+  <view class="card section">
+    <view class="section-head">
+      <text class="section-title">审核信息</text>
+      <text class="pill {{current.status === '通过' ? 'green' : current.status === '需补拍' ? 'orange' : 'gray'}}">{{current.status}}</text>
+    </view>
+    <text class="review-note">{{current.note}}</text>
+  </view>
+
+  <view class="thumb-grid">
+    <view wx:for="{{photos}}" wx:key="id" class="thumb {{current.id === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="select">
+      <text>{{item.name}}</text>
+      <text>{{item.status}}</text>
+    </view>
+  </view>
+
+  <view class="fixed-bottom">
+    <button class="ghost" bindtap="reject">驳回补拍</button>
+    <button class="primary" bindtap="approve">审核通过</button>
+  </view>
+</view>

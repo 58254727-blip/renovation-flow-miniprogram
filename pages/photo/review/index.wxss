@@ -1,0 +1,12 @@
+.photo-review { padding-bottom:150rpx; }
+.photo-preview { height:520rpx; border-radius:32rpx; margin-bottom:24rpx; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg,rgba(21,155,40,.9),rgba(60,190,56,.7)),linear-gradient(45deg,#dfe8df,#b9c8bd); }
+.photo-preview text:first-child { font-size:44rpx; font-weight:900; }
+.photo-preview text:last-child { margin-top:-120rpx; font-size:26rpx; opacity:.9; }
+.review-note { display:block; color:#4f555d; font-size:27rpx; line-height:1.55; }
+.thumb-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18rpx; }
+.thumb { padding:22rpx; border-radius:24rpx; background:#fff; box-shadow:0 12rpx 30rpx rgba(18,32,18,.06); }
+.thumb.active { outline:4rpx solid #c47a35; }
+.thumb text { display:block; }
+.thumb text:first-child { font-size:27rpx; font-weight:900; }
+.thumb text:last-child { margin-top:8rpx; color:#7a8088; font-size:23rpx; }
+.fixed-bottom { display:grid; grid-template-columns:220rpx 1fr; gap:18rpx; }

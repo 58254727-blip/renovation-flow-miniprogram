@@ -1,0 +1,48 @@
+<view class="page cost-page">
+  <view wx:if="{{!canView}}" class="card section no-permission">
+    <text class="section-title">暂无费用预算权限</text>
+    <text class="no-permission-text">当前身份：{{roleName}}。费用、预算、利润和付款信息仅演示管理员查看。</text>
+  </view>
+
+  <block wx:else>
+  <view class="card section">
+    <view class="section-head">
+      <text class="section-title">费用总览</text>
+      <text class="muted">{{roleName}} · 预算使用 40%</text>
+    </view>
+    <view class="metric-grid">
+      <view class="metric">总预算<text class="metric-value">10万</text></view>
+      <view class="metric">已发生<text class="metric-value">4万</text></view>
+      <view class="metric">剩余<text class="metric-value">6万</text></view>
+    </view>
+    <view class="progress cost-progress"><view class="progress-bar" style="width:40%;"></view></view>
+  </view>
+
+  <view class="card section">
+    <view class="section-head">
+      <text class="section-title">费用明细</text>
+      <text class="link" bindtap="goDetail">费用审核 ›</text>
+    </view>
+    <view wx:for="{{costItems}}" wx:key="name" class="cost-item">
+      <view>
+        <text class="cost-name">{{item.name}}</text>
+        <text class="cost-desc">{{item.desc}}</text>
+      </view>
+      <text class="money">{{item.amount}}</text>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="section-head"><text class="section-title">利润预估</text></view>
+    <view class="metric-grid">
+      <view class="metric">预计增值<text class="metric-value">18万</text></view>
+      <view class="metric">预计毛利<text class="metric-value">8万</text></view>
+      <view class="metric">ROI<text class="metric-value">80%</text></view>
+    </view>
+  </view>
+
+  <view class="fixed-bottom" wx:if="{{canEdit}}">
+    <button class="primary" bindtap="addCost">新增费用记录</button>
+  </view>
+  </block>
+</view>

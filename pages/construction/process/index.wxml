@@ -1,0 +1,116 @@
+<view class="page process-page">
+  <view class="process-hero">
+    <view>
+      <text class="eyebrow">{{roleName}}</text>
+      <text class="hero-title">{{project.title}} 施工过程</text>
+      <text class="hero-sub">节点、日志、图片、视频、全景和主材家具按时间线展示，默认展开，重点看过程照片。</text>
+    </view>
+    <button wx:if="{{canOperateUpload}}" bindtap="goUpload">上传</button>
+  </view>
+
+  <view class="tab-row">
+    <text wx:for="{{tabs}}" wx:key="key" class="{{activeTab === item.key ? 'active' : ''}}" data-tab="{{item.key}}" bindtap="changeTab">{{item.name}}</text>
+  </view>
+
+  <view wx:if="{{activeTab === 'timeline'}}" class="timeline-list">
+    <view wx:for="{{timeline}}" wx:key="id" class="timeline-card">
+      <view class="date-box" data-node="{{item.nodeId}}" bindtap="goNodeDetail">
+        <text>{{item.date}}</text>
+        <text>{{item.stage}}</text>
+      </view>
+      <view class="timeline-body">
+        <view class="timeline-head" data-node="{{item.nodeId}}" bindtap="goNodeDetail">
+          <view>
+            <text class="node-title">{{item.node}}</text>
+            <text class="node-meta">{{item.time}} · {{item.author}} · 点击看详情</text>
+          </view>
+          <text class="status-pill {{item.statusClass}}">{{item.status}}</text>
+        </view>
+
+        <text class="log-text">{{item.log}}</text>
+
+        <view class="photo-strip">
+          <image
+            wx:for="{{item.visibleImages}}"
+            wx:for-item="photo"
+            wx:key="id"
+            class="process-photo"
+            src="{{photo.src}}"
+            mode="aspectFill"
+            data-node="{{item.nodeId}}"
+            data-asset="{{photo.id}}"
+            data-type="{{photo.type}}"
+            bindtap="previewAsset"
+          />
+          <view wx:if="{{item.imageCount > item.visibleImages.length}}" class="more-photo" data-node="{{item.nodeId}}" bindtap="goNodeDetail">
+            <text>+{{item.imageCount - item.visibleImages.length}}</text>
+            <text>更多图片</text>
+          </view>
+        </view>
+
+        <view class="asset-pills">
+          <text>图片 {{item.imageCount}}</text>
+          <text>视频 {{item.videoCount}}</text>
+          <text>全景 {{item.panoramaCount}}</text>
+          <text>主材家具 {{item.materialCount}}</text>
+        </view>
+
+        <view wx:if="{{item.richAssets.length}}" class="rich-assets">
+          <view wx:for="{{item.richAssets}}" wx:for-item="asset" wx:key="id" class="rich-asset {{asset.type}}" data-node="{{item.nodeId}}" data-asset="{{asset.id}}" data-type="{{asset.type}}" bindtap="previewAsset">
+            <text class="asset-type">{{asset.typeName}}</text>
+            <text class="asset-title">{{asset.title}}</text>
+          </view>
+        </view>
+
+        <view class="node-footer">
+          <view>
+            <text>验收：{{item.acceptance}}</text>
+            <text>整改：{{item.rectification}}</text>
+          </view>
+          <view class="node-actions">
+            <button wx:if="{{canOperateUpload}}" size="mini" data-node="{{item.nodeId}}" bindtap="goUpload">补资料</button>
+            <button wx:if="{{canOperateAcceptance}}" size="mini" data-node="{{item.nodeId}}" bindtap="goAcceptance">验收</button>
+            <button wx:if="{{canOperateRectification}}" size="mini" data-node="{{item.nodeId}}" bindtap="goRectification">整改</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:elif="{{activeTab === 'assets'}}" class="section-card">
+    <view class="section-head">
+      <text class="section-title">资料归档</text>
+      <text class="link" bindtap="goArchive">查看全部</text>
+    </view>
+    <view class="stat-grid">
+      <view wx:for="{{assetStats}}" wx:key="name"><text>{{item.value}}</text><text>{{item.name}}</text></view>
+    </view>
+    <view wx:for="{{timeline}}" wx:key="id" class="asset-node-row" data-node="{{item.nodeId}}" bindtap="goNodeDetail">
+      <text>{{item.node}}</text>
+      <text>{{item.imageCount}}张图 / {{item.videoCount}}视频 / {{item.panoramaCount}}全景</text>
+    </view>
+    <button wx:if="{{canOperateUpload}}" class="ghost-btn" bindtap="goUpload">上传施工资料</button>
+  </view>
+
+  <view wx:elif="{{activeTab === 'acceptance'}}" class="section-card">
+    <view class="section-head">
+      <text class="section-title">节点验收</text>
+      <text wx:if="{{canOperateAcceptance}}" class="link" bindtap="goAcceptance">进入验收</text>
+    </view>
+    <view wx:for="{{timeline}}" wx:key="id" class="status-row" data-node="{{item.nodeId}}" bindtap="goAcceptance">
+      <text>{{item.node}}</text>
+      <text>{{item.acceptance}}</text>
+    </view>
+  </view>
+
+  <view wx:else class="section-card">
+    <view class="section-head">
+      <text class="section-title">整改记录</text>
+      <text wx:if="{{permissions.viewRectification}}" class="link" bindtap="goRectification">查看整改</text>
+    </view>
+    <view wx:for="{{timeline}}" wx:key="id" class="status-row" bindtap="goRectification">
+      <text>{{item.node}}</text>
+      <text>{{item.rectification}}</text>
+    </view>
+  </view>
+</view>

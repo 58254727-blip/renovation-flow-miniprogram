@@ -1,0 +1,89 @@
+<view class="page sync-confirm">
+  <view wx:if="{{!canSync}}" class="empty-card">
+    <text>暂无同步展示端权限</text>
+    <text>当前身份：{{roleName}}</text>
+    <text>仅演示管理员、项目经理、施工监理可操作同步。</text>
+  </view>
+
+  <block wx:else>
+  <view class="process-hero">
+    <view>
+      <text class="eyebrow">同步预览</text>
+      <text class="hero-title">{{project.title}} 对外装修过程</text>
+      <text class="hero-sub">与施工过程同一套时间线展示。默认全部同步到展示端，不想公开的节点或单张素材点“隐藏”。</text>
+    </view>
+    <button bindtap="resetAll">恢复</button>
+  </view>
+
+  <view class="section-card stat-grid">
+    <view><text>{{summary.visibleNodes.length}}</text><text>节点</text></view>
+    <view><text>{{summary.imageCount}}</text><text>照片</text></view>
+    <view><text>{{summary.videoCount}}</text><text>视频</text></view>
+    <view><text>{{summary.panoramaCount}}</text><text>全景</text></view>
+  </view>
+
+  <view class="timeline-list">
+    <view wx:for="{{displayTimeline}}" wx:key="id" class="timeline-card {{item.hidden ? 'node-hidden' : ''}}">
+      <view class="date-box">
+        <text>{{item.date}}</text>
+        <text>{{item.assetCount}}项</text>
+      </view>
+
+      <view class="timeline-body">
+        <view class="timeline-head">
+          <view>
+            <text class="node-title">{{item.node}}</text>
+            <text class="node-meta">客户/房主可见 · 按当前素材同步</text>
+          </view>
+          <text class="sync-toggle {{item.hidden ? 'restore' : ''}}" data-id="{{item.id}}" bindtap="toggleNode">{{item.hidden ? '恢复' : '隐藏'}}</text>
+        </view>
+
+        <text class="log-text">{{item.hidden ? '该节点本次不会同步到展示端。' : item.log}}</text>
+
+        <view wx:if="{{!item.hidden}}" class="photo-strip">
+          <view wx:for="{{item.images}}" wx:for-item="photo" wx:key="id" class="photo-cell {{photo.hidden ? 'asset-hidden' : ''}}">
+            <image class="process-photo" src="{{photo.src}}" mode="aspectFill" />
+            <view class="photo-action">
+              <text>{{photo.title}}</text>
+              <text data-node="{{item.id}}" data-asset="{{photo.id}}" catchtap="toggleAsset">{{photo.hidden ? '恢复' : '隐藏'}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view wx:if="{{!item.hidden}}" class="asset-pills">
+          <text>照片 {{item.images.length}}</text>
+          <text>视频/全景/主材 {{item.otherAssets.length}}</text>
+        </view>
+
+        <view wx:if="{{!item.hidden && item.otherAssets.length}}" class="rich-assets">
+          <view wx:for="{{item.otherAssets}}" wx:for-item="asset" wx:key="id" class="rich-asset {{asset.hidden ? 'asset-hidden' : ''}}">
+            <text class="asset-type {{asset.type}}">{{asset.typeName}}</text>
+            <text class="asset-title">{{asset.title}}</text>
+            <text class="asset-action" data-node="{{item.id}}" data-asset="{{asset.id}}" catchtap="toggleAsset">{{asset.hidden ? '恢复' : '隐藏'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-card record-card">
+    <view class="record-head">
+      <text>同步记录</text>
+      <text>最近 {{syncHistory.length}} 次</text>
+    </view>
+    <view wx:if="{{!syncHistory.length}}" class="record-empty">暂无同步记录，确认同步后会自动记录操作人和同步内容。</view>
+    <view wx:for="{{syncHistory}}" wx:key="id" class="record-row">
+      <view>
+        <text class="record-title">{{item.operatorName}}</text>
+        <text class="record-meta">{{item.syncedText}} · {{item.assetSummary}}</text>
+      </view>
+      <text class="record-status">已同步</text>
+    </view>
+  </view>
+
+  <view class="bottom-actions">
+    <button class="ghost" bindtap="resetAll">恢复全部</button>
+    <button class="primary" bindtap="confirmSync">{{submitText}}</button>
+  </view>
+  </block>
+</view>

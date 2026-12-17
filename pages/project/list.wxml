@@ -1,0 +1,63 @@
+<view class="page project-list">
+  <view class="top-nav">
+    <text class="demo-wordmark">筑记</text>
+    <text class="nav-title">项目管理</text>
+    <view class="nav-filter" bindtap="showFilter">
+      <text class="filter-icon"></text>
+      <text>筛选</text>
+    </view>
+  </view>
+
+  <view class="search-card">
+    <text class="search-icon">搜</text>
+    <input value="{{keyword}}" bindinput="onSearch" placeholder="搜索房源 / 标题 / 业主 / 负责人" confirm-type="search" />
+    <text wx:if="{{keyword}}" class="clear" bindtap="clearSearch">×</text>
+  </view>
+
+  <scroll-view wx:if="{{canView}}" class="tab-scroll" scroll-x enable-flex>
+    <view class="tab-row">
+      <text wx:for="{{tabs}}" wx:key="*this" class="tab {{active === item ? 'active' : ''}}" data-tab="{{item}}" bindtap="changeTab">{{item}}</text>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{!canView}}" class="empty-card">
+    <text>暂无项目列表权限</text>
+    <text>请联系管理员调整角色或数据范围。</text>
+  </view>
+
+  <view wx:if="{{canView}}" class="project-feed">
+    <view wx:for="{{projects}}" wx:key="id" class="project-card" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="cover-wrap">
+        <image class="cover" src="{{item.cover}}" mode="aspectFill" />
+        <text class="status {{item.tagText}}">{{item.status}}</text>
+      </view>
+      <view class="project-info">
+        <view class="project-head">
+          <text class="project-title">{{item.title}}</text>
+          <text class="more">⋮</text>
+        </view>
+        <view class="meta-row">
+          <text>业主：{{item.owner}}</text>
+          <text>负责人：{{item.manager}}</text>
+        </view>
+        <text class="project-meta">施工阶段：{{item.stage}}</text>
+        <view class="progress-row">
+          <text>进度：</text>
+          <view class="mini-progress {{item.tagText}}"><view style="width:{{item.progress}}%;"></view></view>
+          <text>{{item.progress}}%</text>
+        </view>
+        <view class="project-stats {{permissions.viewCost ? '' : 'hide-cost'}}">
+          <view><text>计划交付</text><text>{{item.payDate}}</text></view>
+          <view><text>节点</text><text>{{item.nodeStatus}}</text></view>
+          <view><text>照片</text><text>{{item.photos}}</text></view>
+          <view wx:if="{{permissions.viewCost}}"><text>预算(元)</text><text>{{item.budget}}</text></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{canView && projects.length === 0}}" class="empty-card">
+    <text>没有找到相关项目</text>
+    <text>可以换个小区、业主、编号或负责人搜索。</text>
+  </view>
+</view>

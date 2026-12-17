@@ -1,0 +1,102 @@
+<view class="page dashboard-page">
+  <view wx:if="{{!canView}}" class="card section no-permission">
+    <text class="section-title">暂无管理看板权限</text>
+    <text class="no-permission-text">当前身份：{{roleName}}。管理看板仅总部、运营组、商务组、区域、门店等管理角色可查看。</text>
+  </view>
+
+  <block wx:else>
+    <view class="dash-hero">
+      <text class="dash-role">{{roleName}}</text>
+      <text class="dash-title">装修代卖经营看板</text>
+      <text class="dash-sub">{{month}} · 项目、风险、交付同步、销售转化{{canViewCost ? '、成本' : ''}}一屏掌握</text>
+    </view>
+
+    <view class="card section">
+      <view class="section-head">
+        <text class="section-title">经营总览</text>
+        <text class="link" bindtap="goApproval">项目接收 ›</text>
+      </view>
+      <view class="kpi-grid">
+        <view wx:for="{{kpis}}" wx:key="name" class="kpi {{item.tone}}">
+          <text>{{item.name}}</text>
+          <text class="kpi-value">{{item.value}}</text>
+          <text class="kpi-trend">{{item.trend}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card section">
+      <view class="section-head">
+        <text class="section-title">风险预警</text>
+        <text class="muted">需跟进</text>
+      </view>
+      <view wx:for="{{riskStats}}" wx:key="name" class="warning-row" data-url="{{item.url}}" bindtap="goRisk">
+        <text class="warn-icon {{item.color}}">{{item.value}}</text>
+        <view>
+          <text class="warn-title">{{item.name}}</text>
+          <text class="warn-desc">{{item.desc}}</text>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <view class="card section">
+      <view class="section-head">
+        <text class="section-title">项目阶段分布</text>
+        <text class="muted">46个项目</text>
+      </view>
+      <view wx:for="{{stages}}" wx:key="name" class="stage-row">
+        <view class="stage-head">
+          <text>{{item.name}}</text>
+          <text>{{item.count}}个</text>
+        </view>
+        <view class="rank-bar"><view style="width:{{item.rate}}%;"></view></view>
+      </view>
+    </view>
+
+    <view class="card section">
+      <view class="section-head">
+        <text class="section-title">门店项目排名</text>
+        <text class="muted">按在管项目</text>
+      </view>
+      <view wx:for="{{stores}}" wx:key="name" class="store-row">
+        <view class="store-line">
+          <view>
+            <text class="store-name">{{item.name}}</text>
+            <text class="store-desc">装修代卖项目 {{item.count}} 个 · 已成交 {{item.deal}} 套</text>
+          </view>
+          <text class="store-rate">{{item.rate}}</text>
+        </view>
+        <view class="rank-bar"><view style="width:{{item.rate}}%;"></view></view>
+      </view>
+    </view>
+
+    <view class="card section">
+      <view class="section-head">
+        <text class="section-title">施工队质量</text>
+        <text class="link" bindtap="goTeamScore">评分详情 ›</text>
+      </view>
+      <view wx:for="{{teams}}" wx:key="name" class="team-row">
+        <view>
+          <text class="team-name">{{item.name}}</text>
+          <text class="team-desc">在施 {{item.projects}} 个 · {{item.issue}}</text>
+        </view>
+        <text class="score">{{item.score}}</text>
+      </view>
+    </view>
+
+    <view class="card section">
+      <view class="section-head">
+        <text class="section-title">销售转化</text>
+        <text class="link" bindtap="goSales">销售资料 ›</text>
+      </view>
+      <view class="sale-grid">
+        <view><text>{{sale.synced}}</text><text>已同步</text></view>
+        <view><text>{{sale.showing}}</text><text>带看量</text></view>
+        <view><text>{{sale.dealRate}}%</text><text>成交率</text></view>
+        <view><text>{{sale.avgIncrease}}</text><text>均增值</text></view>
+      </view>
+      <button class="ghost delivery-button" bindtap="goDelivery">查看交付确认</button>
+    </view>
+  </block>
+</view>

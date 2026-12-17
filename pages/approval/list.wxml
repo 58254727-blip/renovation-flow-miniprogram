@@ -1,0 +1,40 @@
+<view wx:if="{{!canView}}" class="page">当前演示身份不参与项目接收</view>
+<view wx:else class="page approval-page">
+  <view class="card section top-card">
+    <view class="section-head">
+      <text class="section-title">项目接收/派单</text>
+      <text class="pill green">{{roleName}}</text>
+    </view>
+    <text class="top-desc">外部系统完成房源选择和前置审批后，将装修代卖项目推送到这里。本系统从门店店长确认、项目经理分配、项目经理接单开始管理。</text>
+  </view>
+
+  <view wx:for="{{approvals}}" wx:key="id" class="card approval-card">
+    <view class="approval-head" data-id="{{item.id}}" bindtap="goDetail">
+      <view>
+        <text class="house-name">{{item.houseName}}</text>
+        <text class="house-meta">{{item.store}} · 外部单号 {{item.externalNo}}</text>
+      </view>
+      <text class="score">{{item.source}}</text>
+    </view>
+    <view class="approval-info">
+      <view><text>合作模式</text><text>{{item.mode}}</text></view>
+      <view><text>装修预算</text><text>{{canViewCost ? item.amount : '外部系统已校验'}}</text></view>
+      <view><text>业主</text><text>{{item.owner}}</text></view>
+      <view><text>项目经理</text><text>{{item.projectManager}}</text></view>
+      <view><text>施工监理</text><text>{{item.supervisor}}</text></view>
+      <view><text>施工队</text><text>{{item.constructionTeam}}</text></view>
+      <view><text>施工人员</text><text>{{item.crew}}</text></view>
+      <view><text>当前状态</text><text>{{item.status}}</text></view>
+      <view><text>下一节点</text><text>{{item.next}}</text></view>
+    </view>
+    <view class="flow">
+      <text class="flow-step done">外部审批</text>
+      <text wx:for="{{item.flowSteps}}" wx:key="label" class="flow-step {{item.state}}">{{item.label}}</text>
+    </view>
+    <view class="btn-row actions" wx:if="{{item.canHandle}}">
+      <button class="ghost" data-id="{{item.id}}" bindtap="reject">驳回</button>
+      <button class="primary" data-id="{{item.id}}" bindtap="nextAction">{{item.actionText}}</button>
+    </view>
+    <text wx:else class="approval-tip" data-id="{{item.id}}" bindtap="goDetail">当前身份在此节点仅可查看进度，点击查看审批详情。</text>
+  </view>
+</view>

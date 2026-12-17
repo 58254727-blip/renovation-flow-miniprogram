@@ -1,0 +1,8 @@
+.help-hero { color:#fff; border-radius:38rpx; padding:34rpx 32rpx; margin-bottom:24rpx; background:linear-gradient(90deg, rgba(255,255,255,.06) 1rpx, transparent 1rpx) 0 0 / 50rpx 50rpx, radial-gradient(circle at 82% 18%, rgba(255,180,0,.28), transparent 24%), linear-gradient(135deg,#c47a35 0%,#d89a53 58%,#fff7ed 100%); box-shadow:0 24rpx 52rpx rgba(10,28,34,.16); }
+.hero-title,.hero-sub,.faq-q,.faq-a { display:block; }
+.hero-title { font-size:44rpx; font-weight:900; }
+.hero-sub { margin-top:12rpx; font-size:25rpx; opacity:.94; }
+.faq-row { padding:24rpx 0; border-top:1rpx solid #eee8df; }
+.faq-row:first-of-type { border-top:0; }
+.faq-q { font-size:30rpx; font-weight:900; }
+.faq-a { margin-top:10rpx; color:#626870; font-size:25rpx; line-height:1.55; }

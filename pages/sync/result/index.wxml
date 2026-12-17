@@ -1,0 +1,30 @@
+<view class="page sync-page">
+  <view class="sync-hero {{status}}">
+    <text class="sync-mark">{{status === 'success' ? '✓' : '!'}}</text>
+    <text class="sync-title">{{status === 'success' ? resultTitle : '同步失败'}}</text>
+    <text class="sync-sub">{{project.title}} · {{resultSub}}</text>
+  </view>
+
+  <view class="card section">
+    <view class="section-head">
+      <text class="section-title">本次同步字段</text>
+      <text class="muted">可重复更新</text>
+    </view>
+    <view wx:for="{{fields}}" wx:key="name" class="field-row">
+      <text class="field-check {{item.ok ? 'ok' : ''}}">{{item.ok ? '✓' : '!'}}</text>
+      <view><text class="field-name">{{item.name}}</text><text class="field-value">{{item.value}}</text></view>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="section-head"><text class="section-title">后续动作</text></view>
+    <view class="next-row"><text>经纪人</text><text>在展示端 查看最新装修进度并推广</text></view>
+    <view class="next-row"><text>项目经理</text><text>后续节点有新增素材时，可以再次更新同步</text></view>
+    <view class="next-row"><text>施工监理</text><text>巡检或验收后，可继续补充同步客户可见内容</text></view>
+  </view>
+
+  <view class="fixed-bottom">
+    <button class="ghost" bindtap="retry">继续更新同步</button>
+    <button class="primary" bindtap="goHistory">查看同步页</button>
+  </view>
+</view>

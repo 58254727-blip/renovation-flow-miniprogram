@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="detail-hero">
+    <view class="hero-row">
+      <text class="detail-title">样板间 A 108㎡</text>
+      <text class="pill yellow">施工中</text>
+    </view>
+    <text class="hero-line">项目经理：经理甲　经纪人：顾问甲</text>
+    <text class="hero-line">预计竣工：2030-05-30</text>
+  </view>
+
+  <view class="card section">
+    <view class="section-head">
+      <text class="section-title">卖房进展</text>
+      <text class="link">联系项目经理 ›</text>
+    </view>
+    <view class="event"><text class="dot"></text><view><text class="event-title">水电工程待验收</text><text class="event-time">今天 10:30 已上传 18 张现场照片</text></view></view>
+    <view class="event"><text class="dot"></text><view><text class="event-title">拆改工程已完成</text><text class="event-time">04-26 项目经理验收通过</text></view></view>
+    <view class="event"><text class="dot"></text><view><text class="event-title">设计方案已确认</text><text class="event-time">04-24 业主线上确认</text></view></view>
+  </view>
+
+  <view class="card section">
+    <view class="section-head"><text class="section-title">房源热度</text></view>
+    <view class="metric-grid">
+      <view class="metric">经纪人浏览<text class="metric-value">126</text></view>
+      <view class="metric">转发分享<text class="metric-value">38</text></view>
+      <view class="metric">预约带看<text class="metric-value">6</text></view>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="section-head">
+      <text class="section-title">装修日志</text>
+      <text class="link">查看更多 ›</text>
+    </view>
+    <view class="photo-grid">
+      <view class="photo-box">✓<text>开槽</text></view>
+      <view class="photo-box">✓<text>布管</text></view>
+      <view class="photo-box">✓<text>水压</text></view>
+    </view>
+  </view>
+</view>

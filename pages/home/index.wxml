@@ -1,0 +1,67 @@
+<view class="home page">
+  <view class="topbar">
+    <text class="demo-wordmark">筑记</text>
+    <view class="top-actions">
+      <text class="role-chip"><text class="role-dot">项</text>{{roleName}}</text>
+      <text class="circle-btn badge">铃</text>
+    </view>
+  </view>
+
+  <view class="assurance-card">
+    <view>
+      <text class="assurance-title">全流程数字化管理，让交付更高效</text>
+      <view class="assurance-tags">
+        <text>过程可控</text>
+        <text>质量可追溯</text>
+        <text>交付有保障</text>
+      </view>
+    </view>
+    <view class="shield">✓</view>
+  </view>
+
+  <view class="search-card" bindtap="goProjects">
+    <text class="search-icon">搜</text>
+    <text>搜索房源 / 项目 / 业主 / 负责人</text>
+    <text class="scan">扫</text>
+  </view>
+
+  <view class="card shortcut-card">
+    <view class="shortcut-grid">
+      <view wx:for="{{shortcuts}}" wx:key="name" class="shortcut" data-url="{{item.url}}" bindtap="go">
+        <view class="shortcut-icon {{item.color}}">
+          <text>{{item.icon}}</text>
+          <text wx:if="{{item.badge}}" class="shortcut-badge">{{item.badge}}</text>
+        </view>
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card section todo-section">
+    <view class="section-head">
+      <text class="section-title">今日待办</text>
+      <text class="link" bindtap="goProjects">全部(8) ›</text>
+    </view>
+    <view wx:for="{{todos}}" wx:key="title" class="todo" data-url="{{item.url}}" bindtap="goTodo">
+      <view class="todo-dot {{item.color}}">✓</view>
+      <view class="todo-main">
+        <text class="todo-title">{{item.title}}</text>
+        <text class="todo-desc">{{item.desc}}</text>
+      </view>
+      <text class="todo-status">{{item.status}}</text>
+    </view>
+  </view>
+
+  <view class="card section overview-card">
+    <view class="section-head">
+      <text class="section-title">项目概览</text>
+      <text class="link" bindtap="goProjects">进入项目 ›</text>
+    </view>
+    <view class="overview-grid">
+      <view wx:for="{{overview}}" wx:key="name" class="overview-item">
+        <text>{{item.value}}</text>
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+</view>

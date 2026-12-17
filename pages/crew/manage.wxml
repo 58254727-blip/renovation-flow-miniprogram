@@ -1,0 +1,44 @@
+<view class="page crew-page">
+  <view class="card section hero-card">
+    <view class="section-head">
+      <text class="section-title">{{teamInfo.name}}</text>
+      <text class="pill green">{{roleName}}</text>
+    </view>
+    <text class="desc">一个项目只派一个施工队/工长。施工队/工长提前维护工人信息，再把量尺、水电、瓦工、木工、油工等任务分配给自己队伍里的施工人员。</text>
+    <view class="team-info">
+      <view><text>项目派单</text><text>{{teamInfo.mode}}</text></view>
+      <view><text>施工负责人</text><text>{{teamInfo.leader}} · {{teamInfo.phone}}</text></view>
+    </view>
+  </view>
+
+  <view class="card section assignment-card">
+    <view class="section-head">
+      <text class="section-title">工种任务分配</text>
+      <text class="muted">由施工队/工长维护</text>
+    </view>
+    <view wx:for="{{workTypes}}" wx:key="name" class="assignment-row">
+      <text>{{item.name}}</text>
+      <text>{{item.worker}}</text>
+      <text class="pill orange">{{item.status}}</text>
+    </view>
+  </view>
+
+  <view wx:for="{{crew}}" wx:key="id" class="card crew-card">
+    <view class="crew-head">
+      <view>
+        <text class="crew-name">{{item.name}}</text>
+        <text class="crew-meta">{{item.job}} · {{item.phone}}</text>
+      </view>
+      <text class="pill orange">{{item.status}}</text>
+    </view>
+    <view class="crew-info">
+      <view><text>负责节点</text><text>{{item.node}}</text></view>
+      <view><text>已传照片</text><text>{{item.photos}} 张</text></view>
+    </view>
+    <button class="ghost remind" data-name="{{item.name}}" bindtap="remind">提醒上传进度</button>
+  </view>
+
+  <view class="fixed-bottom" wx:if="{{canManage}}">
+    <button class="primary" bindtap="assign">新增工人/分配工种</button>
+  </view>
+</view>

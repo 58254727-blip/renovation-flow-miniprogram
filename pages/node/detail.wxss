@@ -1,0 +1,162 @@
+.node-page {
+  padding-bottom: 150rpx;
+  background:
+    radial-gradient(circle at 86% 0, rgba(196,122,53,.09), transparent 28%),
+    #fcfbf8;
+}
+
+.node-tip {
+  display: block;
+  margin-bottom: 22rpx;
+  color: #7a8088;
+  line-height: 1.55;
+  font-size: 24rpx;
+}
+
+.progress-card {
+  margin-bottom: 24rpx;
+}
+
+.node-flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10rpx;
+}
+
+.node-step {
+  min-height: 58rpx;
+  border-radius: 16rpx;
+  background: #eef1f4;
+  color: #686f77;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  font-weight: 900;
+}
+
+.node-step.done {
+  background: rgba(34,160,107,.12);
+  color: #178658;
+}
+
+.node-step.current {
+  background: #fff1df;
+  color: #d96700;
+}
+
+.progress-actions {
+  margin-top: 22rpx;
+}
+
+.submit-progress {
+  margin-top: 18rpx;
+}
+
+.standard-card {
+  margin-bottom: 24rpx;
+}
+
+.standard-row {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 18rpx 0;
+  border-top: 1rpx solid #eee8df;
+  font-weight: 800;
+}
+
+.standard-row:first-of-type {
+  border-top: 0;
+}
+
+.standard-icon {
+  width: 38rpx;
+  height: 38rpx;
+  border-radius: 50%;
+  background: rgba(196,122,53,.10);
+  color: #c47a35;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+
+.risk-tip {
+  margin-top: 18rpx;
+  background: #fff1df;
+  color: #9a6200;
+  border-radius: 20rpx;
+  padding: 18rpx;
+  line-height: 1.55;
+  font-size: 24rpx;
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+}
+
+.slot {
+  min-height: 116rpx;
+  border-radius: 22rpx;
+  background: #f7f8f9;
+  padding: 20rpx;
+}
+
+.slot-count {
+  display: block;
+  color: #c47a35;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.slot-name {
+  display: block;
+  margin-top: 6rpx;
+  color: #7a8088;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.upload-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.upload-card {
+  height: 260rpx;
+  border-radius: 28rpx;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 18rpx 44rpx rgba(17, 37, 18, 0.08);
+}
+
+.upload-card text {
+  position: absolute;
+  left: 20rpx;
+  bottom: 18rpx;
+  z-index: 2;
+  color: #fff;
+  font-weight: 900;
+  text-shadow: 0 2rpx 8rpx rgba(0,0,0,.28);
+}
+
+.upload-card.add {
+  background: #ffffff;
+  color: #7a8088;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 58rpx;
+}
+
+.upload-card.add text {
+  position: static;
+  color: #7a8088;
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  text-shadow: none;
+}

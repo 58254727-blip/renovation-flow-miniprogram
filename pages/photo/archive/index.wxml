@@ -1,0 +1,69 @@
+<view class="page archive-page">
+  <view wx:if="{{!canView}}" class="card section no-permission">
+    <text class="section-title">暂无资料归档权限</text>
+    <text class="no-permission-text">当前身份：{{roleName}}。资料归档包含图片、视频和全景 URL，仅授权角色可查看。</text>
+  </view>
+
+  <block wx:else>
+    <view class="archive-hero">
+      <view>
+        <text class="archive-role">{{roleName}}</text>
+        <text class="archive-title">{{project.title}} 资料归档</text>
+        <text class="archive-sub">按施工节点沉淀图片、视频、全景 URL，支持验收、整改、交付和同步展示端展示。</text>
+      </view>
+      <view class="hero-actions">
+        <button wx:if="{{canSync}}" class="hero-upload sync" bindtap="goSyncAssets">选素材</button>
+        <button wx:if="{{canUpload}}" class="hero-upload" bindtap="upload">上传</button>
+      </view>
+    </view>
+
+    <view class="card section">
+      <view class="stat-grid">
+        <view class="stat"><text>{{stats.total}}</text><text>全部资料</text></view>
+        <view class="stat"><text>{{stats.images}}</text><text>图片</text></view>
+        <view class="stat"><text>{{stats.videos}}</text><text>视频</text></view>
+        <view class="stat"><text>{{stats.panoramas}}</text><text>全景</text></view>
+      </view>
+    </view>
+
+    <scroll-view class="tab-scroll" scroll-x>
+      <view class="tab-row">
+        <text wx:for="{{tabs}}" wx:key="*this" class="tab {{active === item ? 'active' : ''}}" data-tab="{{item}}" bindtap="changeTab">{{item}}</text>
+      </view>
+    </scroll-view>
+
+    <view class="album-list">
+      <view wx:for="{{shownAlbums}}" wx:key="id" class="album-card" data-id="{{item.id}}" bindtap="goNode">
+        <view class="album-cover {{item.mediaType}}">
+          <text>{{item.cover}}</text>
+          <text class="media-type">{{item.typeLabel}}</text>
+          <text class="album-count">{{item.countText}}</text>
+        </view>
+        <view class="album-info">
+          <view>
+            <text class="album-node">{{item.node}}</text>
+            <text class="album-stage">{{item.stage}} · {{item.owner}}</text>
+          </view>
+          <view class="album-tags">
+            <text class="sync-chip">{{item.syncStatus}}</text>
+            <text class="pill {{item.statusClass}}">{{item.status}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card section">
+      <view class="section-head">
+        <text class="section-title">归档要求</text>
+        <text wx:if="{{canViewDelivery}}" class="link" bindtap="goDelivery">交付检查 ›</text>
+      </view>
+      <view class="rule-row"><text>1</text><view><text>隐蔽工程必须留档</text><text>水电、闭水、管线走向、封槽前照片和视频必须完整。</text></view></view>
+      <view class="rule-row"><text>2</text><view><text>整改前后必须对应</text><text>每个整改单至少保留整改前、整改后和复验资料。</text></view></view>
+      <view class="rule-row"><text>3</text><view><text>对外展示资料单独沉淀</text><text>竣工后用于经纪人推广、展示端同步、业主查看安心进度。</text></view></view>
+    </view>
+
+    <view class="fixed-bottom" wx:if="{{canUpload}}">
+      <button class="primary" bindtap="upload">继续上传施工资料</button>
+    </view>
+  </block>
+</view>

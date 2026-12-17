@@ -1,0 +1,42 @@
+<view class="page rect-list-page">
+  <view class="card section summary-card">
+    <view class="section-head">
+      <text class="section-title">整改中心</text>
+      <text class="pill green">{{roleName}}</text>
+    </view>
+    <view class="metric-grid">
+      <view class="metric">待整改<text class="metric-value">1</text></view>
+      <view class="metric">待复验<text class="metric-value">1</text></view>
+      <view class="metric">已完成<text class="metric-value">1</text></view>
+    </view>
+  </view>
+
+  <view class="chips">
+    <view wx:for="{{filters}}" wx:key="*this" class="chip {{active === item ? 'active' : ''}}" data-status="{{item}}" bindtap="setFilter">{{item}}</view>
+  </view>
+
+  <view wx:for="{{items}}" wx:key="id" class="card rect-card">
+    <view class="rect-head">
+      <view>
+        <text class="rect-title">{{item.issue}}</text>
+        <text class="rect-meta">{{item.projectName}} · {{item.nodeName}}</text>
+      </view>
+      <text class="pill {{item.status === '已完成' ? 'green' : 'orange'}}">{{item.status}}</text>
+    </view>
+
+    <view class="rect-desc">{{item.requirement}}</view>
+
+    <view class="rect-info">
+      <view><text>责任方</text><text>{{item.responsible}}</text></view>
+      <view><text>施工监理</text><text>{{item.supervisor}}</text></view>
+      <view><text>截止时间</text><text>{{item.deadline}}</text></view>
+      <view><text>整改照片</text><text>{{item.photosBefore}} / {{item.photosAfter}} 张</text></view>
+    </view>
+
+    <view class="action-row">
+      <button class="ghost mini" data-id="{{item.id}}" bindtap="goDetail">详情</button>
+      <button wx:if="{{item.status === '待整改' && permissions.submitRectification}}" class="primary mini" data-id="{{item.id}}" bindtap="quickSubmit">提交整改</button>
+      <button wx:if="{{item.status === '待复验' && permissions.reviewRectification}}" class="primary mini" data-id="{{item.id}}" bindtap="quickReview">复验通过</button>
+    </view>
+  </view>
+</view>
